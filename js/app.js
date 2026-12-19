@@ -150,15 +150,31 @@ function renderTiles(container, projects) {
     tile.setAttribute('role', 'button');
     tile.setAttribute('aria-label', `View case study: ${project.title}`);
     
-    // Render project image if available
+    // Live preview: mini version of the deployed site, cover image as fallback
+    const preview = document.createElement('div');
+    preview.className = 'tile-preview';
     if (project.image) {
       const img = document.createElement('img');
       img.className = 'tile-image';
       img.src = project.image;
       img.alt = project.title;
       img.loading = 'lazy'; img.decoding = 'async'; img.width = project.imageWidth || 800; img.height = project.imageHeight || 500;
-      tile.append(img);
+      preview.append(img);
     }
+    if (project.liveDemo && project.liveDemo.startsWith('http')) {
+      const frame = document.createElement('iframe');
+      frame.className = 'tile-live-frame';
+      frame.src = project.liveDemo;
+      frame.title = `Live preview of ${project.title}`;
+      frame.loading = 'lazy';
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      frame.setAttribute('tabindex', '-1');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.addEventListener('load', () => frame.classList.add('is-loaded'));
+      preview.append(frame);
+      addText(preview, 'span', '● LIVE', 'live-dot-badge');
+    }
+    tile.append(preview);
 
     addText(tile, 'span', project.category, 'tag');
     addText(tile, 'span', String(index + 1).padStart(2, '0'), 'tile-index').setAttribute('aria-hidden', 'true');
