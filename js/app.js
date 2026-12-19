@@ -7,11 +7,11 @@ window.apiUrl = function(path) {
 
 const config = {
   name: 'Khushal Gehlot',
-  email: 'khushalgehlot28@gmail.com',
-  location: 'India / working worldwide',
+  email: 'khushalkggehlot@gmail.com',
+  location: 'Jodhpur, India / working worldwide',
   socialLinks: { 
     github: 'https://github.com/khushalgehlot28', 
-    linkedin: 'https://www.linkedin.com/in/khushal-gehlot-68a2162ba/', 
+    linkedin: 'https://www.linkedin.com/in/khushal-gehlot/', 
     instagram: 'https://www.instagram.com/khushalgehlot28/', 
     youtube: '', 
     x: 'https://x.com/I_am_strnger_ji',
@@ -19,11 +19,79 @@ const config = {
   }
 };
 
+const curatedProjects = [
+  { className: 'tile-1', category: 'AI/ML', title: 'NeuralCalm \u2014 AI Stress Management System',
+    description: 'AI-based stress management system with a mental-wellness dashboard that helps students understand and track stress patterns.',
+    technologies: ['Python', 'Machine Learning', 'JavaScript', 'HTML5', 'CSS3'],
+    goal: 'Give students a clear, supportive way to monitor stress and wellbeing.',
+    process: 'Built the prediction flow and a responsive dashboard, then iterated on clarity of the insights shown.',
+    features: ['Stress prediction', 'Mental-wellness dashboard', 'Responsive UI'],
+    github: 'https://github.com/khushalgehlot28/AI-Stress-Management-System', liveDemo: '' },
+  { className: 'tile-2', category: 'Frontend', title: 'StarBoy E-commerce Website',
+    description: 'Responsive e-commerce storefront with product browsing, cart-style interactions and a polished shopping interface.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    goal: 'Build a complete, mobile-friendly shopping experience from scratch.',
+    process: 'Designed reusable product cards and layout patterns, then tuned responsiveness across screen sizes.',
+    features: ['Product catalogue UI', 'Responsive layout', 'Interactive components'],
+    github: 'https://github.com/khushalgehlot28/StarBoy', liveDemo: '' },
+  { className: 'tile-3', category: 'AI/ML', title: 'Resume-Job Matcher AI',
+    description: 'Matches a resume against job descriptions using TF-IDF and cosine similarity implemented from scratch in Python, with skill-gap analysis and 14 passing tests.',
+    technologies: ['Python', 'TF-IDF', 'NLP', 'Vanilla JavaScript'],
+    goal: 'Show job seekers exactly which skills they match and which they are missing for a role.',
+    process: 'Implemented tokenization, TF-IDF vectorization and cosine similarity without ML libraries, plus a browser demo.',
+    features: ['Match scoring', 'Skill-gap report', 'Ranked job matching', '14 tests'],
+    github: 'https://github.com/khushalgehlot28/resume-job-matcher-ai', liveDemo: '' },
+  { className: 'tile-4', category: 'Full-Stack', title: 'Clinic Appointment System',
+    description: 'Full-stack Node.js REST application for clinic appointments with scrypt password hashing, role-based access control and double-booking conflict detection. 9 passing tests.',
+    technologies: ['Node.js', 'REST API', 'JavaScript', 'HTML5', 'CSS3'],
+    goal: 'Make appointment booking reliable, with no overlapping slots.',
+    process: 'Built the API, auth and RBAC first, then a responsive booking interface on top.',
+    features: ['Auth + RBAC', 'Conflict detection', 'Responsive UI', '9 tests'],
+    github: 'https://github.com/khushalgehlot28/clinic-appointment-system', liveDemo: '' },
+  { className: 'tile-5', category: 'Data / BI', title: 'Retail Sales BI Dashboard',
+    description: 'Business-intelligence dashboard for retail sales with KPI cards, filters and SVG charts built in vanilla HTML, CSS and JavaScript.',
+    technologies: ['JavaScript', 'HTML5', 'CSS3', 'SVG Charts', 'Data Visualisation'],
+    goal: 'Turn raw sales data into decisions at a glance.',
+    process: 'Modelled KPIs and filters, then rendered charts as lightweight SVG with no chart library.',
+    features: ['KPI cards', 'Interactive filters', 'SVG charts'],
+    github: 'https://github.com/khushalgehlot28/retail-sales-bi-dashboard', liveDemo: '' },
+  { className: 'tile-6', category: 'Cybersecurity', title: 'Network Threat Monitor',
+    description: 'Security log analyser that detects brute-force attempts, port scans, 404 probing and off-hours activity, with severity scoring. 16 passing tests.',
+    technologies: ['Python', 'Log Analysis', 'Security'],
+    goal: 'Spot common attack patterns in server logs automatically.',
+    process: 'Wrote parsers and rule-based detectors, then scored findings by severity.',
+    features: ['Brute-force detection', 'Port-scan detection', 'Severity scoring', '16 tests'],
+    github: 'https://github.com/khushalgehlot28/network-threat-monitor', liveDemo: '' },
+  { className: 'tile-7', category: 'AI SaaS', title: 'Support Ticket AI SaaS',
+    description: 'Multi-tenant support-ticket SaaS API in Node.js with tenant isolation and rule/lexicon-based sentiment and priority classification.',
+    technologies: ['Node.js', 'REST API', 'JavaScript', 'SaaS'],
+    goal: 'Help small teams triage support tickets faster.',
+    process: 'Designed tenant-isolated data access and a transparent classification layer.',
+    features: ['Multi-tenant isolation', 'Sentiment classification', 'Priority scoring'],
+    github: 'https://github.com/khushalgehlot28/support-ticket-ai-saas', liveDemo: '' },
+  { className: 'tile-1', category: 'Social Impact', title: 'Blood Donor Connect',
+    description: 'Python + SQLite application that matches blood donors to requests using a compatibility matrix and ranked matching, with a REST API and web UI.',
+    technologies: ['Python', 'SQLite', 'REST API', 'HTML5', 'CSS3'],
+    goal: 'Connect people who urgently need blood with compatible nearby donors.',
+    process: 'Encoded blood-group compatibility rules and ranked donors by fit and availability.',
+    features: ['Compatibility matrix', 'Ranked donor matching', 'REST API + UI'],
+    github: 'https://github.com/khushalgehlot28/blood-donor-connect', liveDemo: '' }
+];
+
+const curatedPosts = [
+  { title: 'Day 1/10: Resume-Job Matcher AI', category: 'Build in public', date: 'Dec 2026', readingTime: '2 min read',
+    excerpt: 'Sharing one portfolio project a day on LinkedIn \u2014 starting with TF-IDF and cosine similarity built from scratch in Python.',
+    image: '', imageAlt: '', url: 'https://www.linkedin.com/feed/update/urn:li:share:7540005075746770944/' },
+  { title: '10 portfolio projects, built and tested', category: 'Portfolio', date: 'Dec 2026', readingTime: '3 min read',
+    excerpt: 'AI/ML, full-stack, data, cybersecurity, IoT and social-impact projects \u2014 all open source on my GitHub with tests and honest READMEs.',
+    image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28' }
+];
+
 const state = {
   routes: ['home', 'about', 'work', 'blog', 'testimonials', 'contact'],
-  skills: ['Frontend Development', 'Responsive UI', 'JavaScript', 'Accessible Design', 'Product Thinking', 'Clean Systems'],
-  projects: [], // Replaced with live DB fetch
-  posts: [],    // Replaced with live DB fetch
+  skills: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Tailwind CSS', 'Responsive Design', 'Git & GitHub', 'REST APIs'],
+  projects: curatedProjects,
+  posts: curatedPosts,
   testimonials: []
 };
 
@@ -156,10 +224,26 @@ function renderPosts() {
     }
     addText(item, 'span', post.date || new Date().toLocaleDateString(), 'date');
     const content = document.createElement('div');
-    addText(content, 'h3', post.title);
+    const heading = addText(content, 'h3', '');
+    if (post.url) {
+      const titleLink = document.createElement('a');
+      titleLink.href = post.url; titleLink.target = '_blank'; titleLink.rel = 'noopener noreferrer';
+      titleLink.textContent = post.title;
+      heading.append(titleLink);
+    } else {
+      heading.textContent = post.title;
+    }
     addText(content, 'p', `${post.excerpt} — ${post.category} / ${post.readingTime}`);
     item.append(content);
-    addText(item, 'span', 'Read experience', 'post-link');
+    if (post.url) {
+      const readLink = document.createElement('a');
+      readLink.className = 'post-link';
+      readLink.href = post.url; readLink.target = '_blank'; readLink.rel = 'noopener noreferrer';
+      readLink.textContent = 'Read experience ->';
+      item.append(readLink);
+    } else {
+      addText(item, 'span', 'Read experience', 'post-link');
+    }
     list.append(item);
   });
   list.classList.remove('is-loading');
@@ -530,36 +614,24 @@ function initEnhancements() {
 // -----------------------------------------------------
 // DATABASE FETCHING LOGIC (PROJECTS & BLOGS)
 // -----------------------------------------------------
-async function loadLiveProjects() {
-  try {
-    const response = await fetch(window.apiUrl('/api/projects'));
-    if (response.ok) {
-      const data = await response.json();
-      if (data && data.length > 0) {
-        state.projects = data; 
-        const homeGrid = document.querySelector('#homeWorkPreview');
-        const workGrid = document.querySelector('#workGridFull');
-        if (homeGrid) { homeGrid.replaceChildren(); renderTiles(homeGrid, state.projects.slice(0, 4)); }
-        if (workGrid) { workGrid.replaceChildren(); renderTiles(workGrid, state.projects); }
-        const filterBar = document.querySelector('#workFilters');
-        if (filterBar) { filterBar.replaceChildren(); renderWorkFilters(); }
-      }
-    }
-  } catch (error) { console.error("Could not load database projects.", error); }
+function loadLiveProjects() {
+  // Curated projects render immediately; the old MongoDB feed showed a single
+  // broken entry, so it no longer overrides this list.
+  state.projects = curatedProjects;
+  const homeGrid = document.querySelector('#homeWorkPreview');
+  const workGrid = document.querySelector('#workGridFull');
+  if (homeGrid) { homeGrid.replaceChildren(); renderTiles(homeGrid, state.projects.slice(0, 4)); }
+  if (workGrid) { workGrid.replaceChildren(); renderTiles(workGrid, state.projects); }
+  const filterBar = document.querySelector('#workFilters');
+  if (filterBar) { filterBar.replaceChildren(); renderWorkFilters(); }
+  initRevealObserver();
 }
 
-async function loadLivePosts() {
-  try {
-    const response = await fetch(window.apiUrl('/api/posts'));
-    if (response.ok) {
-      const data = await response.json();
-      if (data && data.length > 0) {
-        state.posts = data; 
-        const postList = document.querySelector('#postList');
-        if (postList) { postList.replaceChildren(); renderPosts(); }
-      }
-    }
-  } catch (error) { console.error("Could not load database posts.", error); }
+function loadLivePosts() {
+  state.posts = curatedPosts;
+  const postList = document.querySelector('#postList');
+  if (postList) { postList.replaceChildren(); renderPosts(); }
+  initRevealObserver();
 }
 
 function init() {

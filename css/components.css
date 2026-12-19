@@ -304,3 +304,9 @@ nav.links button:hover:not(.active) { color: var(--text); }
 @media (max-width: 600px) {
   .work-grid, .post-list { grid-template-columns: 1fr; }
 }
+
+
+/* Case-study technology chips (spacing fix) */
+.tech-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+.tech-list span { display: inline-block; padding: 0.3rem 0.7rem; border: 1px solid var(--border, #ddd); border-radius: 999px; font-size: 0.85rem; line-height: 1.4; }
+.post-link { display: inline-block; margin-top: 0.5rem; font-weight: 600; }
