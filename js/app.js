@@ -170,7 +170,7 @@ function renderTiles(container, projects) {
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
       frame.setAttribute('tabindex', '-1');
       frame.setAttribute('aria-hidden', 'true');
-      frame.addEventListener('load', () => frame.classList.add('is-loaded'));
+      frame.addEventListener('load', () => { frame.classList.add('is-loaded'); preview.classList.add('is-live'); });
       preview.append(frame);
       addText(preview, 'span', '● LIVE', 'live-dot-badge');
     }

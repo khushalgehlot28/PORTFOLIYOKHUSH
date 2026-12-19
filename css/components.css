@@ -323,3 +323,5 @@ nav.links button:hover:not(.active) { color: var(--text); }
 .tile-live-frame{position:absolute;top:0;left:0;width:400%;height:400%;border:0;transform:scale(.25);transform-origin:top left;pointer-events:none;opacity:0;transition:opacity .6s ease;background:#fff}
 .tile-live-frame.is-loaded{opacity:1}
 .live-dot-badge{position:absolute;top:.6rem;right:.6rem;z-index:2;background:#dc2626;color:#fff;font-size:.65rem;font-weight:800;letter-spacing:.08em;padding:.2rem .5rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+
+.live-dot-badge{opacity:0;transition:opacity .4s}.tile-preview.is-live .live-dot-badge{opacity:1}.tile-preview .tile-image{border-radius:0}
