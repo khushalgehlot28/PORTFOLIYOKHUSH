@@ -325,3 +325,5 @@ nav.links button:hover:not(.active) { color: var(--text); }
 .live-dot-badge{position:absolute;top:.6rem;right:.6rem;z-index:2;background:#dc2626;color:#fff;font-size:.65rem;font-weight:800;letter-spacing:.08em;padding:.2rem .5rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 
 .live-dot-badge{opacity:0;transition:opacity .4s}.tile-preview.is-live .live-dot-badge{opacity:1}.tile-preview .tile-image{border-radius:0}
+
+.tile-preview .tile-image{transition:opacity .6s ease}.tile-preview.is-live .tile-image{opacity:0}
