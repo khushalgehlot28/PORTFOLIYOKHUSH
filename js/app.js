@@ -26,6 +26,7 @@ const curatedProjects = [
     goal: 'Give students a clear, supportive way to monitor stress and wellbeing.',
     process: 'Built the prediction flow and a responsive dashboard, then iterated on clarity of the insights shown.',
     features: ['Stress prediction', 'Mental-wellness dashboard', 'Responsive UI'],
+    image: 'assets/projects/neuralcalm.svg', imageAlt: 'neuralcalm project cover graphic', imageWidth: 800, imageHeight: 500,
     github: 'https://github.com/khushalgehlot28/AI-Stress-Management-System', liveDemo: '' },
   { className: 'tile-2', category: 'Frontend', title: 'StarBoy E-commerce Website',
     description: 'Responsive e-commerce storefront with product browsing, cart-style interactions and a polished shopping interface.',
@@ -33,6 +34,7 @@ const curatedProjects = [
     goal: 'Build a complete, mobile-friendly shopping experience from scratch.',
     process: 'Designed reusable product cards and layout patterns, then tuned responsiveness across screen sizes.',
     features: ['Product catalogue UI', 'Responsive layout', 'Interactive components'],
+    image: 'assets/projects/starboy.svg', imageAlt: 'starboy project cover graphic', imageWidth: 800, imageHeight: 500,
     github: 'https://github.com/khushalgehlot28/StarBoy', liveDemo: '' },
   { className: 'tile-3', category: 'AI/ML', title: 'Resume-Job Matcher AI',
     description: 'Matches a resume against job descriptions using TF-IDF and cosine similarity implemented from scratch in Python, with skill-gap analysis and 14 passing tests.',
@@ -40,13 +42,15 @@ const curatedProjects = [
     goal: 'Show job seekers exactly which skills they match and which they are missing for a role.',
     process: 'Implemented tokenization, TF-IDF vectorization and cosine similarity without ML libraries, plus a browser demo.',
     features: ['Match scoring', 'Skill-gap report', 'Ranked job matching', '14 tests'],
-    github: 'https://github.com/khushalgehlot28/resume-job-matcher-ai', liveDemo: '' },
+    image: 'assets/projects/resume-job-matcher-ai.svg', imageAlt: 'resume-job-matcher-ai project cover graphic', imageWidth: 800, imageHeight: 500,
+    github: 'https://github.com/khushalgehlot28/resume-job-matcher-ai', liveDemo: 'demo/resume-matcher.html' },
   { className: 'tile-4', category: 'Full-Stack', title: 'Clinic Appointment System',
     description: 'Full-stack Node.js REST application for clinic appointments with scrypt password hashing, role-based access control and double-booking conflict detection. 9 passing tests.',
     technologies: ['Node.js', 'REST API', 'JavaScript', 'HTML5', 'CSS3'],
     goal: 'Make appointment booking reliable, with no overlapping slots.',
     process: 'Built the API, auth and RBAC first, then a responsive booking interface on top.',
     features: ['Auth + RBAC', 'Conflict detection', 'Responsive UI', '9 tests'],
+    image: 'assets/projects/clinic-appointment-system.svg', imageAlt: 'clinic-appointment-system project cover graphic', imageWidth: 800, imageHeight: 500,
     github: 'https://github.com/khushalgehlot28/clinic-appointment-system', liveDemo: '' },
   { className: 'tile-5', category: 'Data / BI', title: 'Retail Sales BI Dashboard',
     description: 'Business-intelligence dashboard for retail sales with KPI cards, filters and SVG charts built in vanilla HTML, CSS and JavaScript.',
@@ -54,13 +58,15 @@ const curatedProjects = [
     goal: 'Turn raw sales data into decisions at a glance.',
     process: 'Modelled KPIs and filters, then rendered charts as lightweight SVG with no chart library.',
     features: ['KPI cards', 'Interactive filters', 'SVG charts'],
-    github: 'https://github.com/khushalgehlot28/retail-sales-bi-dashboard', liveDemo: '' },
+    image: 'assets/projects/retail-sales-bi-dashboard.svg', imageAlt: 'retail-sales-bi-dashboard project cover graphic', imageWidth: 800, imageHeight: 500,
+    github: 'https://github.com/khushalgehlot28/retail-sales-bi-dashboard', liveDemo: 'demo/retail-bi.html' },
   { className: 'tile-6', category: 'Cybersecurity', title: 'Network Threat Monitor',
     description: 'Security log analyser that detects brute-force attempts, port scans, 404 probing and off-hours activity, with severity scoring. 16 passing tests.',
     technologies: ['Python', 'Log Analysis', 'Security'],
     goal: 'Spot common attack patterns in server logs automatically.',
     process: 'Wrote parsers and rule-based detectors, then scored findings by severity.',
     features: ['Brute-force detection', 'Port-scan detection', 'Severity scoring', '16 tests'],
+    image: 'assets/projects/network-threat-monitor.svg', imageAlt: 'network-threat-monitor project cover graphic', imageWidth: 800, imageHeight: 500,
     github: 'https://github.com/khushalgehlot28/network-threat-monitor', liveDemo: '' },
   { className: 'tile-7', category: 'AI SaaS', title: 'Support Ticket AI SaaS',
     description: 'Multi-tenant support-ticket SaaS API in Node.js with tenant isolation and rule/lexicon-based sentiment and priority classification.',
@@ -68,6 +74,7 @@ const curatedProjects = [
     goal: 'Help small teams triage support tickets faster.',
     process: 'Designed tenant-isolated data access and a transparent classification layer.',
     features: ['Multi-tenant isolation', 'Sentiment classification', 'Priority scoring'],
+    image: 'assets/projects/support-ticket-ai-saas.svg', imageAlt: 'support-ticket-ai-saas project cover graphic', imageWidth: 800, imageHeight: 500,
     github: 'https://github.com/khushalgehlot28/support-ticket-ai-saas', liveDemo: '' },
   { className: 'tile-1', category: 'Social Impact', title: 'Blood Donor Connect',
     description: 'Python + SQLite application that matches blood donors to requests using a compatibility matrix and ranked matching, with a REST API and web UI.',
@@ -75,24 +82,32 @@ const curatedProjects = [
     goal: 'Connect people who urgently need blood with compatible nearby donors.',
     process: 'Encoded blood-group compatibility rules and ranked donors by fit and availability.',
     features: ['Compatibility matrix', 'Ranked donor matching', 'REST API + UI'],
+    image: 'assets/projects/blood-donor-connect.svg', imageAlt: 'blood-donor-connect project cover graphic', imageWidth: 800, imageHeight: 500,
     github: 'https://github.com/khushalgehlot28/blood-donor-connect', liveDemo: '' }
 ];
 
 const curatedPosts = [
-  { title: 'Day 1/10: Resume-Job Matcher AI', category: 'Build in public', date: 'Dec 2026', readingTime: '2 min read',
-    excerpt: 'Sharing one portfolio project a day on LinkedIn \u2014 starting with TF-IDF and cosine similarity built from scratch in Python.',
+  { title: 'Day 1/10 on LinkedIn: Resume-Job Matcher AI', category: 'Build in public', date: '19 Dec 2026', readingTime: '2 min read',
+    excerpt: 'Sharing one portfolio project a day on LinkedIn — starting with TF-IDF and cosine similarity built from scratch in Python.',
     image: '', imageAlt: '', url: 'https://www.linkedin.com/feed/update/urn:li:share:7540005075746770944/' },
-  { title: '10 portfolio projects, built and tested', category: 'Portfolio', date: 'Dec 2026', readingTime: '3 min read',
-    excerpt: 'AI/ML, full-stack, data, cybersecurity, IoT and social-impact projects \u2014 all open source on my GitHub with tests and honest READMEs.',
-    image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28' }
+  { title: 'Day 1/10: Resume-Job Matcher AI', category: 'Project Series', date: '19 Dec 2026', readingTime: '2 min read', excerpt: 'TF-IDF and cosine similarity from scratch in Python, with skill-gap analysis.', image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28/resume-job-matcher-ai' },
+  { title: 'Day 2/10: Clinic Appointment System', category: 'Project Series', date: '20 Dec 2026', readingTime: '2 min read', excerpt: 'Node.js REST API with auth, RBAC and double-booking conflict detection.', image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28/clinic-appointment-system' },
+  { title: 'Day 3/10: Invoice Automation Toolkit', category: 'Project Series', date: '21 Dec 2026', readingTime: '2 min read', excerpt: 'Python CLI that validates invoices and generates HTML reports and reminders.', image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28/invoice-automation-toolkit' },
+  { title: 'Day 4/10: Student Performance Analytics', category: 'Project Series', date: '22 Dec 2026', readingTime: '2 min read', excerpt: 'Pure-Python EDA, correlation and regression with an SVG HTML report.', image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28/student-performance-analytics' },
+  { title: 'Day 5/10: Retail Sales BI Dashboard', category: 'Project Series', date: '23 Dec 2026', readingTime: '2 min read', excerpt: 'KPI cards, filters and SVG charts in vanilla JavaScript — live demo on this site.', image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28/retail-sales-bi-dashboard' },
+  { title: 'Day 6/10: Network Threat Monitor', category: 'Project Series', date: '24 Dec 2026', readingTime: '2 min read', excerpt: 'Log analysis detecting brute-force, port scans and off-hours activity.', image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28/network-threat-monitor' },
+  { title: 'Day 7/10: Smart Irrigation IoT', category: 'Project Series', date: '25 Dec 2026', readingTime: '2 min read', excerpt: 'ESP32 MicroPython firmware plus a simulator and dashboard.', image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28/smart-irrigation-iot' },
+  { title: 'Day 8/10: House Price Predictor', category: 'Project Series', date: '26 Dec 2026', readingTime: '2 min read', excerpt: 'Gradient-descent regression from scratch with MAE, RMSE and R-squared.', image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28/house-price-predictor' },
+  { title: 'Day 9/10: Support Ticket AI SaaS', category: 'Project Series', date: '27 Dec 2026', readingTime: '2 min read', excerpt: 'Multi-tenant Node.js SaaS with sentiment and priority classification.', image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28/support-ticket-ai-saas' },
+  { title: 'Day 10/10: Blood Donor Connect', category: 'Project Series', date: '28 Dec 2026', readingTime: '2 min read', excerpt: 'Blood-group compatibility matrix and ranked donor matching in Python + SQLite.', image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28/blood-donor-connect' },
+  { title: '10 portfolio projects, built and tested', category: 'Portfolio', date: 'Dec 2026', readingTime: '3 min read', excerpt: 'AI/ML, full-stack, data, cybersecurity, IoT and social-impact projects — all open source on my GitHub with tests and honest READMEs.', image: '', imageAlt: '', url: 'https://github.com/khushalgehlot28' }
 ];
 
 const state = {
-  routes: ['home', 'about', 'work', 'blog', 'testimonials', 'contact'],
+  routes: ['home', 'about', 'work', 'blog', 'contact'],
   skills: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Tailwind CSS', 'Responsive Design', 'Git & GitHub', 'REST APIs'],
   projects: curatedProjects,
   posts: curatedPosts,
-  testimonials: []
 };
 
 const nav = document.querySelector('#navLinks');
@@ -142,7 +157,7 @@ function renderTiles(container, projects) {
       img.className = 'tile-image';
       img.src = project.image;
       img.alt = project.title;
-      img.loading = 'lazy';
+      img.loading = 'lazy'; img.decoding = 'async'; img.width = project.imageWidth || 800; img.height = project.imageHeight || 500;
       tile.append(img);
     }
 
@@ -150,6 +165,7 @@ function renderTiles(container, projects) {
     addText(tile, 'span', String(index + 1).padStart(2, '0'), 'tile-index').setAttribute('aria-hidden', 'true');
     addText(tile, 'h3', project.title);
     addText(tile, 'p', project.description);
+    if (project.liveDemo) addText(tile, 'span', 'Live demo available', 'live-demo-badge');
     addText(tile, 'span', '->', 'tile-arrow').setAttribute('aria-hidden', 'true');
     const open = () => openCaseStudy(project, tile);
     tile.addEventListener('click', open);
@@ -245,44 +261,6 @@ function renderPosts() {
       addText(item, 'span', 'Read experience', 'post-link');
     }
     list.append(item);
-  });
-  list.classList.remove('is-loading');
-  list.setAttribute('aria-busy', 'false');
-}
-
-function renderTestimonials() {
-  const list = document.querySelector('#testiRow');
-  if (!list) return;
-  if (!state.testimonials.length) {
-    const emptyState = addText(list, 'div', '', 'empty-state');
-    addText(emptyState, 'h3', 'The work comes first.');
-    addText(emptyState, 'p', 'Verified feedback will be added as collaborations become public.');
-    const link = document.createElement('a');
-    link.className = 'btn btn-primary';
-    link.href = '#contact';
-    link.dataset.nav = 'contact';
-    link.textContent = 'Start a conversation ->';
-    emptyState.append(link);
-    list.classList.remove('is-loading');
-    list.setAttribute('aria-busy', 'false');
-    link.addEventListener('click', (event) => { event.preventDefault(); showPage('contact'); });
-    return;
-  }
-  state.testimonials.forEach((testimonial) => {
-    const card = document.createElement('article');
-    card.className = 'testi-card';
-    addText(card, 'p', `"${testimonial.quote}"`, 'quote');
-    const person = document.createElement('div');
-    person.className = 'testi-who';
-    const avatar = document.createElement('div');
-    avatar.className = 'testi-avatar';
-    avatar.setAttribute('aria-hidden', 'true');
-    const identity = document.createElement('div');
-    addText(identity, 'b', testimonial.name);
-    addText(identity, 'span', testimonial.role);
-    person.append(avatar, identity);
-    card.append(person);
-    list.append(card);
   });
   list.classList.remove('is-loading');
   list.setAttribute('aria-busy', 'false');
@@ -643,7 +621,6 @@ function init() {
   loadLiveProjects();
   loadLivePosts();
   
-  renderTestimonials();
   renderSocials();
   renderContact();
   initForm();

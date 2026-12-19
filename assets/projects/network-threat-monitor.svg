@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Network Threat Monitor cover graphic">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b91c1c"/><stop offset="1" stop-color="#450a0a"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/><circle cx="690" cy="70" r="150" fill="#ffffff" opacity="0.10"/><circle cx="740" cy="430" r="190" fill="#000000" opacity="0.16"/>
+<rect x="56" y="52" width="230" height="38" rx="19" fill="#ffffff" opacity="0.16"/>
+<text x="76" y="78" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#ffffff" letter-spacing="2">CYBERSECURITY</text>
+<text x="54" y="228" font-family="Arial,Helvetica,sans-serif" font-size="60" font-weight="800" fill="#ffffff">Network Threat</text>
+<text x="54" y="300" font-family="Arial,Helvetica,sans-serif" font-size="60" font-weight="800" fill="#ffffff">Monitor</text>
+<rect x="56" y="340" width="88" height="6" rx="3" fill="#ffffff"/>
+<text x="56" y="392" font-family="Arial,Helvetica,sans-serif" font-size="25" fill="#ffffff" opacity="0.92">Python · Log Analysis</text>
+<text x="56" y="452" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#ffffff" opacity="0.72">Project cover graphic · Khushal Gehlot</text></svg>
