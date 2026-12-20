@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khushal Admin</title>
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KG Admin">
+<link rel="manifest" href="/admin/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/admin/icon.svg">
+<link rel="icon" href="/admin/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#f8f9fa;color:#111;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+header{background:#111;color:#fff;border-radius:0 0 24px 24px;margin:0 -16px 18px;padding:calc(20px + env(safe-area-inset-top)) 20px 20px}
+h1{font-family:"Plus Jakarta Sans",sans-serif;font-size:26px}h1 span{color:#e50914}
+.sub{color:#ccc;font-size:13px;margin-top:4px}
+.card{background:#fff;border:1px solid #eee;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+label{font-size:13px;font-weight:600;display:block;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:12px;font:inherit;font-size:16px;background:#fff}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 16px;cursor:pointer}
+.primary{background:#e50914;color:#fff;width:100%;margin-top:16px}
+.ghost{background:#f1f3f5;color:#111}.small{padding:8px 12px;font-size:13px;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid #eee;border-radius:16px;padding:14px;text-align:center}
+.stat b{font-family:"Plus Jakarta Sans";font-size:24px;display:block}.stat span{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.05em}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+.chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#fff5f5;color:#e50914;text-transform:uppercase}
+.chip.read{background:#f1f3f5;color:#666}.chip.replied{background:#e6f4ea;color:#137333}
+.meta{color:#666;font-size:13px;margin-top:4px;word-break:break-word}
+.msg{margin-top:10px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.err{color:#e50914;font-size:14px;margin-top:10px;min-height:18px}
+.hidden{display:none!important}.filters{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px}
+.filters button{white-space:nowrap}.filters button.on{background:#111;color:#fff}
+a{color:#e50914;font-weight:600}
+</style>
+</head>
+<body>
+<header><h1>Khushal <span>Admin</span></h1><p class="sub">Portfolio enquiries & activity</p></header>
+
+<section id="login" class="card">
+<h2 style="font-family:'Plus Jakarta Sans'">Login</h2>
+<label>Username</label><input id="u" autocomplete="username" autocapitalize="none">
+<label>Password</label><input id="p" type="password" autocomplete="current-password">
+<button class="primary" id="loginBtn">Login</button>
+<p class="err" id="loginErr"></p>
+<p class="meta">Use your portfolio admin username/password (Render backend). First login may take ~30s while backend wakes.</p>
+</section>
+
+<main id="app" class="hidden">
+<div class="stats">
+<div class="stat"><b id="sTotal">–</b><span>Total</span></div>
+<div class="stat"><b id="sUnread">–</b><span>Unread</span></div>
+<div class="stat"><b id="sWeek">–</b><span>This week</span></div>
+</div>
+<div class="row" style="margin-bottom:12px">
+<input id="q" class="grow" placeholder="Search name, email, subject…" style="width:auto">
+<button class="ghost" id="refresh">↻ Refresh</button>
+<button class="ghost" id="logout">Logout</button>
+</div>
+<div class="filters" id="filters">
+<button class="ghost small on" data-f="all">All</button>
+<button class="ghost small" data-f="unread">Unread</button>
+<button class="ghost small" data-f="read">Read</button>
+<button class="ghost small" data-f="replied">Replied</button>
+</div>
+<p class="err" id="appErr"></p>
+<div id="list"></div>
+</main>
+
+<script>
+const API='https://portfoliyokhush.onrender.com';
+let token=localStorage.getItem('kg_admin_token')||'', items=[], filter='all';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,opts={}){
+  const r=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error||('Request failed ('+r.status+')'));
+  return d;
+}
+function showApp(on){$('login').classList.toggle('hidden',on);$('app').classList.toggle('hidden',!on)}
+async function load(){
+  $('appErr').textContent='Loading…';
+  try{
+    const d=await api('/api/admin/submissions');
+    items=d.submissions||[];$('appErr').textContent='';render();
+  }catch(e){
+    if(/token|auth|401/i.test(e.message)){token='';localStorage.removeItem('kg_admin_token');showApp(false)}
+    $('appErr').textContent=e.message;
+  }
+}
+function render(){
+  const week=Date.now()-7*864e5;
+  $('sTotal').textContent=items.length;
+  $('sUnread').textContent=items.filter(i=>i.status==='unread').length;
+  $('sWeek').textContent=items.filter(i=>new Date(i.createdAt)>week).length;
+  const q=$('q').value.toLowerCase();
+  const list=items.filter(i=>(filter==='all'||i.status===filter)&&(!q||JSON.stringify(i).toLowerCase().includes(q)));
+  $('list').innerHTML=list.length?list.map(i=>`
+  <article class="card">
+    <div class="row"><strong class="grow">${esc(i.fullName)}</strong><span class="chip ${esc(i.status)}">${esc(i.status)}</span></div>
+    <p class="meta"><a href="mailto:${esc(i.email)}">${esc(i.email)}</a> · ${new Date(i.createdAt).toLocaleString('en-IN')}</p>
+    <p class="meta"><b>${esc(i.subject)}</b> · ${esc(i.projectType)} · ${esc(i.timeline||'')}</p>
+    <p class="msg">${esc(i.message)}</p>
+    <div class="row" style="margin-top:12px">
+      ${i.status!=='read'?`<button class="ghost small" onclick="setStatus('${i._id}','read')">Mark read</button>`:''}
+      ${i.status!=='replied'?`<button class="ghost small" onclick="setStatus('${i._id}','replied')">Mark replied</button>`:''}
+      <a class="ghost small" style="text-decoration:none;color:#111" href="mailto:${esc(i.email)}?subject=Re: ${encodeURIComponent(i.subject||'Your enquiry')}">Reply email</a>
+      <button class="ghost small" style="color:#e50914" onclick="del('${i._id}')">Delete</button>
+    </div>
+  </article>`).join(''):'<div class="card">No enquiries here yet.</div>';
+}
+window.setStatus=async(id,status)=>{try{await api('/api/admin/submissions/'+id,{method:'PATCH',body:JSON.stringify({status})});await load()}catch(e){$('appErr').textContent=e.message}};
+window.del=async id=>{if(!confirm('Delete this enquiry?'))return;try{await api('/api/admin/submissions/'+id,{method:'DELETE'});await load()}catch(e){$('appErr').textContent=e.message}};
+$('loginBtn').onclick=async()=>{
+  $('loginErr').textContent='Logging in… (backend may wake up)';
+  try{
+    const d=await api('/api/admin/login',{method:'POST',body:JSON.stringify({username:$('u').value.trim(),password:$('p').value})});
+    token=d.token;localStorage.setItem('kg_admin_token',token);showApp(true);load();
+  }catch(e){$('loginErr').textContent=e.message}
+};
+$('logout').onclick=()=>{token='';localStorage.removeItem('kg_admin_token');showApp(false)};
+$('refresh').onclick=load;$('q').oninput=render;
+$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));render()};
+if(token){showApp(true);load()}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/admin/sw.js');
+</script>
+</body>
+</html>
