@@ -77,19 +77,19 @@ let token=localStorage.getItem('kg_admin_token')||'', items=[], filter='all';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(path,opts={}){
-  const r=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}});
+  let r; try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),60000); r=await fetch(API+path,{...opts,signal:ctl.signal,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}}); clearTimeout(t);}catch(e){throw new Error('Cannot reach backend. Check internet, wait 30s (server waking), tap Refresh.')}
   const d=await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(d.error||('Request failed ('+r.status+')'));
   return d;
 }
 function showApp(on){$('login').classList.toggle('hidden',on);$('app').classList.toggle('hidden',!on)}
 async function load(){
-  $('appErr').textContent='Loading…';
+  $('appErr').textContent='Loading enquiries… (first load may take 30s)';
   try{
     const d=await api('/api/admin/submissions');
     items=d.submissions||[];$('appErr').textContent='';render();
   }catch(e){
-    if(/token|auth|401/i.test(e.message)){token='';localStorage.removeItem('kg_admin_token');showApp(false)}
+    if(/token|unauthor|401|invalid/i.test(e.message)){token='';localStorage.removeItem('kg_admin_token');showApp(false)}
     $('appErr').textContent=e.message;
   }
 }
